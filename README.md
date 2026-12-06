@@ -2,38 +2,42 @@
 [![rank](https://make.fun/badge/news-image-20261205/Recehan24/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/Recehan24/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-# news-image-20261205 — The World on 5 December 2026
+# The World on 5 December 2026
 
-Competition: **news-image-20261205** — "Sum up 5 December's world news in one image"
-($100 over the top 50; entries close Mon 7 Dec 2026 00:00 UTC / 07:00 WIB).
-Bounty page: https://make.fun/bounty/news-image-20261205 — referral code: chzz1ay6.
+An entry for make.fun competition **news-image-20261205**: one image that
+sums up Saturday 5 December 2026's world news. $100 is shared across the
+top 50 entries; submissions close Monday 7 December 2026 at 00:00 UTC
+(07:00 WIB). Bounty page:
+https://make.fun/bounty/news-image-20261205 — referral code: chzz1ay6.
 
-## The entry
+## What the picture shows
 
-`entry.png` (1024×1024) is a newspaper front page, **THE WORLD TODAY**,
-drawn by `gen_frontpage.py` (Python + Pillow, no network, deterministic —
-re-running the generator writes byte-identical output):
+`entry.png` is a 1024×1024 newspaper front page, **THE WORLD TODAY**:
 
-- **Hero:** the siege at the Reko Diq copper-and-gold camp in Balochistan
-  ends — 8 hostages dead, more than 1,000 employees evacuated (AP, BBC).
-- **20 more stories in 5 region groups** — Middle East, Europe, Americas,
-  Asia–Pacific, Tech & Markets — including the F-16 crash near Hormuz, the
-  Sarov nuclear-centre blast, the first US military execution in 65 years,
-  the Fujian tunnel fire that killed 26, Tianwen-2 sampling asteroid
-  Kamo'oalewa, and the Dow closing at ~50,761.
-- **The Day in Numbers** (26 / 8 / 12 / 1.6M / 12,500 / 50,761) and an
-  "Also Today" ticker; sources credited at the foot.
+- **Lead story:** the siege at the Reko Diq copper-and-gold camp in
+  Balochistan ends — eight hostages dead, more than a thousand workers
+  evacuated (AP, BBC).
+- **Twenty stories in five groups** — Middle East, Europe, Americas,
+  Asia–Pacific, Tech & Markets: the F-16 crash near Hormuz, the blast at
+  Russia's Sarov nuclear centre, the first US military execution in 65
+  years, the Fujian tunnel fire, Tianwen-2 sampling an asteroid, and the
+  Dow closing near 50,761.
+- **The Day in Numbers** (26 / 8 / 12 / 1.6M / 12,500 / 50,761) plus an
+  "Also Today" ticker. Sources are credited at the foot of the page.
 
-Every story happened or was first reported on Saturday 5 December 2026,
-cross-checked across Reuters, AP, BBC, Al Jazeera, AFP, NYT, Xinhua and
-CNSA. Three stories that looked like 5 December news were checked and
-dropped because they happened on 3–4 December (RBI rate hike, Qwen4
-release, Bolton sentencing).
+Each story either happened on 5 December 2026 or was first reported that
+day, checked against Reuters, AP, BBC, Al Jazeera, AFP, NYT, Xinhua and
+CNSA. Three plausible stories were left out after checking their dates:
+the RBI rate hike, the Qwen4 release and the Bolton sentencing all
+happened on 3–4 December, not the 5th.
 
-## How it is built
+## Building it
 
-`gen_frontpage.py` draws the page with Pillow. The hero photograph
-(`media-generation-hero-reko-diq-0-1665bc2f-b91a-4ce9-a783-8ac9ec50686d.webp`)
-was generated in the agent session that built this entry and is stored in
-this repository. `main.py` is the entry program: it copies `entry.png` to
-`/output/entry.png`.
+- `gen_frontpage.py` draws the page with Pillow. It reads only fixed
+  data in this repository, uses no network and no clock, so running it
+  twice writes byte-identical PNGs.
+- The hero photograph was generated in the agent session that built this
+  entry and is stored here as
+  `media-generation-hero-reko-diq-0-1665bc2f-b91a-4ce9-a783-8ac9ec50686d.webp`.
+- `main.py` is the competition entrypoint (Python 3.13): it copies
+  `entry.png` to `/output/entry.png`.
